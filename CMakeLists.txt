@@ -104,12 +104,66 @@ if(NOT GBARECOMP_MINGW_RUNTIME_BIN AND MINGW)
         "Directory holding libgcc_s_seh-1.dll / libstdc++-6.dll / libwinpthread-1.dll")
 endif()
 
+# ------------------------------------------------------------------- recomp-ui & compiler cache
+set(RECOMP_UI_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/recomp-ui" CACHE PATH "Pinned player launcher")
+set(GBARECOMP_SELFHEAL_RECOMPILE_DEFAULT OFF CACHE BOOL "Preview needs no runtime compiler" FORCE)
+set(GBARECOMP_COMPILER_CACHE OFF CACHE STRING "Keep compilation output inside this project")
+
 # ------------------------------------------------------------------- framework
 add_subdirectory("${GBARECOMP_ROOT}" framework EXCLUDE_FROM_ALL)
 
+# ------------------------------------------------------------------- launcher UI
+if(RECOMP_UI_ROOT AND EXISTS "${RECOMP_UI_ROOT}/recomp_ui.cmake")
+    include("${RECOMP_UI_ROOT}/recomp_ui.cmake")
+    add_library(game_launcher_ui STATIC src/game_launcher_boot.cpp)
+    target_include_directories(game_launcher_ui PRIVATE
+        "${GBARECOMP_ROOT}/src/runtime"
+        "${GBARECOMP_ROOT}/src/gba"
+        ${_gba_sdl2_root}/include/SDL2
+    )
+    recomp_target_launcher_ui(game_launcher_ui CONSOLE gba)
+    target_link_libraries(game_launcher_ui PRIVATE "${_gba_sdl2_root}/lib/libSDL2.dll.a")
+
+    add_executable(launcher_contract EXCLUDE_FROM_ALL tests/launcher_contract.cpp tests/sdl_stub.cpp)
+    target_compile_definitions(launcher_contract PRIVATE RECOMP_LAUNCHER)
+    target_include_directories(launcher_contract PRIVATE
+        "${GBARECOMP_ROOT}/src/runtime"
+        "${GBARECOMP_ROOT}/src/gba"
+        "${RECOMP_UI_ROOT}/src"
+        "${RECOMP_UI_ROOT}/src/common"
+        ${_gba_sdl2_root}/include/SDL2
+    )
+    target_link_libraries(launcher_contract PRIVATE game_launcher_ui gbarecomp_gba)
+endif()
+
 # ------------------------------------------------------------------- executable
-add_executable(WarioLand4Recomp src/main.cpp ${CART_SOURCES})
+add_executable(WarioLand4Recomp WIN32 src/main.cpp ${CART_SOURCES})
+if(TARGET game_launcher_ui)
+    target_link_libraries(WarioLand4Recomp PRIVATE game_launcher_ui "${_gba_sdl2_root}/lib/libSDL2.dll.a")
+endif()
 target_link_gbarecomp_runtime_stack(WarioLand4Recomp)
+
+target_compile_definitions(WarioLand4Recomp PRIVATE
+    GBARECOMP_WINDOW_TITLE="Wario Land 4"
+    GBARECOMP_DEFAULT_GAME_CONFIG="game.toml"
+)
+
+if(WIN32)
+    target_link_options(WarioLand4Recomp PRIVATE
+        "-mwindows"
+    )
+    target_link_libraries(WarioLand4Recomp PRIVATE shell32 user32 gdi32 winmm)
+endif()
+
+if(COMMAND recomp_stage_launcher_assets)
+    recomp_stage_launcher_assets(WarioLand4Recomp CONSOLE gba)
+endif()
+
+add_custom_command(TARGET WarioLand4Recomp POST_BUILD
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+        "${CMAKE_CURRENT_SOURCE_DIR}/game.toml"
+        "$<TARGET_FILE_DIR:WarioLand4Recomp>/game.toml"
+    VERBATIM)
 
 # The generated shards are translation output, not hand-maintained code: compile
 # them cheaply. -g0 keeps the 70+ MB of shards out of the debug info.
@@ -136,3 +190,4 @@ endif()
 
 list(LENGTH _gba_shards _gba_shard_count)
 message(STATUS "WarioLand4Recomp: cartridge shards = ${_gba_shard_count}")
+

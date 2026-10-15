@@ -15,6 +15,7 @@ param(
     [string]$Configuration = 'Release',
     [ValidateSet('dynamic', 'static')]
     [string]$Link = 'dynamic',
+    [int]$Jobs = 2,
     [switch]$Fresh
 )
 
@@ -90,7 +91,7 @@ if ($LASTEXITCODE -ne 0) { Fail "Configure failed (exit $LASTEXITCODE); see $con
 
 # ------------------------------------------------------------------------- build
 $buildLog = Join-Path $LogDir 'host-build.log'
-$jobs = [Math]::Max(1, [Environment]::ProcessorCount - 1)
+$jobs = if ($Jobs -gt 0) { $Jobs } else { [Math]::Max(1, [Environment]::ProcessorCount - 1) }
 Step "cmake build -j $jobs"
 & $cmake --build $BuildDir --target WarioLand4Recomp --parallel $jobs 2>&1 | Tee-Object -FilePath $buildLog
 if ($LASTEXITCODE -ne 0) { Fail "Build failed (exit $LASTEXITCODE); see $buildLog" }

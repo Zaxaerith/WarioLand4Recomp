@@ -170,7 +170,73 @@ vendors no SDL2 dependency separately and copies only `SDL2.dll` next to the exe
 
 ---
 
-## 5. MinGW-w64 GCC runtime
+## 5. recomp-ui & Dear ImGui
+
+| | |
+| --- | --- |
+| Upstream | <https://github.com/mstan/recomp-ui> |
+| Licence | MIT |
+| Copyright | Copyright (c) 2026 Matthew Stanley |
+| Pinned commit | `6374aae201b930c97425718249f5d39b2275ca13` |
+| Vendored third-party | Dear ImGui (MIT, © 2014-2026 Omar Cornut) under `src/third_party/imgui/` |
+
+**How it is used.** Supplies the native player launcher GUI, providing ROM/BIOS file selection,
+cryptographic SHA-1 validation, SDL2 keyboard and gamepad controller bindings, integer scaling /
+display configuration, and launcher skip/re-open workflow.
+
+```text
+MIT License
+
+Copyright (c) 2026 Matthew Stanley
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Dear ImGui (used by recomp-ui) is licensed under the MIT License:
+
+```text
+The MIT License (MIT)
+
+Copyright (c) 2014-2026 Omar Cornut
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+---
+
+## 6. MinGW-w64 GCC runtime
 
 | | |
 | --- | --- |
@@ -206,7 +272,7 @@ are build-time only and are not shipped with the executable.
 
 ---
 
-## 6. Wario Land 4 decompilation (reference only)
+## 7. Wario Land 4 decompilation (reference only)
 
 | | |
 | --- | --- |
@@ -265,7 +331,7 @@ deleted in the size-reduction pass; it is mentioned only for completeness of the
 
 ---
 
-## 7. The game itself
+## 8. The game itself
 
 Wario Land 4 is © Nintendo / Nintendo Software Planning & Development. This project
 contains none of its code, art, music, text or other content, and redistributes no part of
@@ -278,7 +344,7 @@ and is never committed.
 
 ---
 
-## 8. Generated and fetched material
+## 9. Generated and fetched material
 
 | material | status |
 | --- | --- |
@@ -293,7 +359,7 @@ pinned framework, the pinned decompilation and your own ROM.
 
 ---
 
-## 9. Verifying the notices
+## 10. Verifying the notices
 
 `tools/release/publication-audit.ps1` checks that this file exists, that it names every
 pinned dependency (rule **K9**), and that nothing publishable violates the boundary in

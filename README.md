@@ -144,14 +144,26 @@ discovered locations.
 
 ### Running it
 
-```powershell
-build\host\WarioLand4Recomp.exe --rom "Wario Land 4 (USA, Europe).gba" --bios bios\gba_bios.bin
-```
+#### Player Mode (Native GUI Launcher)
 
-Without `--rom` / `--bios` the runtime falls back to a modal file dialog, which blocks any
-unattended run. Always pass both, or drop `rom.cfg` / `bios.cfg` sidecars next to the
-executable. This is a framework defect recorded as **F1** in
-[docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+Double-clicking `WarioLand4Recomp.exe` launches the modern native `recomp-ui` graphical launcher.
+* **Game page:** Select your legal GBA ROM and BIOS dump with automatic SHA-1 and size validation. Supports "Skip Launcher" and "Reset Configuration".
+* **Input page:** Customize keyboard bindings and SDL2 GameController gamepad mappings with full hotkey support.
+* **Video & Audio page:** Adjust integer scaling, windowed/fullscreen modes, and volume settings.
+* **Zero Compiler Dependency:** Dynamic IWRAM code generated on the stack (`0x03007D0C..0x03007D90`) is transparently handled via runtime interpreter fallback hooks (`0x03007D00..0x03007E00`), so players do **not** need GCC, MSYS2, CMake, Ninja, or Python installed.
+
+#### Command-Line & Automation
+
+```powershell
+# Direct launch bypassing launcher GUI:
+build\host\WarioLand4Recomp.exe --rom "Wario Land 4 (USA, Europe).gba" --bios bios\gba_bios.bin
+
+# Reopen launcher if previously set to skip:
+build\host\WarioLand4Recomp.exe --launcher
+
+# Enable developer mode (self-heal diagnostics, miss logging):
+build\host\WarioLand4Recomp.exe --dev --rom "Wario Land 4 (USA, Europe).gba" --bios bios\gba_bios.bin
+```
 
 ### Controls
 

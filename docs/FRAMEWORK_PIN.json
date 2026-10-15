@@ -138,6 +138,13 @@
       "license": "MIT",
       "purpose": "framework config parser (gba_recompile, gbarecomp_runtime)"
     },
+    "recomp-ui": {
+      "repository": "https://github.com/mstan/recomp-ui.git",
+      "commit": "6374aae201b930c97425718249f5d39b2275ca13",
+      "path": "recomp-ui",
+      "license": "MIT",
+      "purpose": "native player launcher GUI (game selection, ROM/BIOS validation, key mapping, video settings, sram persistence)"
+    },
     "sdl2": {
       "note": "not used by the gba_recompile generator build; the host runtime window/audio stack resolves SDL2 from the environment (never a repo-internal path)"
     }

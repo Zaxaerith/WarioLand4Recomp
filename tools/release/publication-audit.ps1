@@ -138,7 +138,7 @@ try {
     $big = New-Object System.Collections.Generic.List[string]
     foreach ($f in $tracked) {
         $item = Get-Item -LiteralPath $f -ErrorAction SilentlyContinue
-        if ($item -and $item.Length -gt 1048576) { $big.Add("$f  ($($item.Length) bytes)") }
+        if ($item -is [System.IO.FileInfo] -and $item.Length -gt 1048576) { $big.Add("$f  ($($item.Length) bytes)") }
     }
     if ($big.Count -eq 0) {
         Test-Pass 'K3' 'no tracked file exceeds 1 MiB (no ROM blob, no build output)'
@@ -153,6 +153,7 @@ try {
     # Two severities, because a personal home directory and a conventional
     # shared toolchain root are not the same defect.
     $textFiles = $tracked | Where-Object {
+        (Test-Path -LiteralPath $_ -PathType Leaf) -and
         [System.IO.Path]::GetExtension($_) -notin @('.png', '.bmp', '.jpg', '.gif', '.exe', '.dll', '.o', '.obj')
     }
     $textLines = foreach ($f in $textFiles) {

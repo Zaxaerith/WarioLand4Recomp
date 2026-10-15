@@ -93,6 +93,9 @@
 recomp_coverage_*.json
 recomp_master_misses_*.toml.frag
 recomp_seed_proposals*.toml
+*.cfg
+/release-stage/
+
 
 # Local environment
 .env
